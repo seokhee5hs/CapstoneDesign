@@ -29,5 +29,5 @@ function recordLabel(key:string):string{
 }
 export function teacherExport(state:Saved):string{
  const t=state.teacher;
- return ['# 캡스톤 교수자 지도 기록',`내보낸 날짜: ${new Date().toLocaleDateString('ko-KR')}`,`지도 대상: ${t.notes['지도 대상 팀']||state.team||'미입력'}`,'이 브라우저에서 작성한 지도 메모입니다. 학생에게 전송되거나 공식 승인 처리되지 않습니다.','## 검토 상태',...Object.entries(t.statuses).map(([k,v])=>`${recordLabel(k)}: ${v}`),'## 상담 및 피드백',...Object.entries(t.notes).filter(([k])=>!k.startsWith('프롬프트 /')).map(([k,v])=>`### ${k}\n${v}`),'## 지도 확인 항목',...Object.entries(t.checks).map(([k,v])=>`${v?'[x]':'[ ]'} ${k}`)].join('\n\n');
+ return ['# 캡스톤 교수자 지도 기록',`내보낸 날짜: ${new Date().toLocaleDateString('ko-KR')}`,`지도 대상: ${t.notes['지도 대상 팀']||state.team||'미입력'}`,'교수자 전용 지도 메모입니다. 별도로 공유한 피드백만 학생에게 공개되며 공식 승인 처리되지 않습니다.','## 검토 상태',...Object.entries(t.statuses).map(([k,v])=>`${recordLabel(k)}: ${v}`),'## 상담 및 피드백',...Object.entries(t.notes).filter(([k])=>!k.startsWith('프롬프트 /')).map(([k,v])=>`### ${k}\n${v}`),'## 지도 확인 항목',...Object.entries(t.checks).map(([k,v])=>`${v?'[x]':'[ ]'} ${k}`)].join('\n\n');
 }

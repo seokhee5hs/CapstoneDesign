@@ -1,0 +1,1 @@
+ALTER TABLE `reviews` ADD `published_data` text DEFAULT '{}' NOT NULL;
